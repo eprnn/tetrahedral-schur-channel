@@ -1,0 +1,182 @@
+\input{preamble}
+\title{Exact Two-Use Saturation and Strict Three-Use Separation\\
+for the Tetrahedral Schur Channel}
+\author{Erno Pirinen\thanks{AI-assisted preprint. No external human specialist has reviewed this manuscript. Contributions are described at the end.}}
+\date{}
+\hypersetup{pdftitle={Exact Two-Use Saturation and Strict Three-Use Separation for the Tetrahedral Schur Channel}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the unhalved diamond distance \(d_n(\lambda)\) from \(n\) parallel uses of the four-level tetrahedral dephasing channel to finite mixtures of arbitrary joint unitaries. The distance is exactly \(d_1(\lambda)=d_2(\lambda)=\max(0,\lambda^*-\lambda)\), where \(\lambda^*=1-\sqrt{3}/2\). At zero added noise, the unique closest two-use channel is the uniform twelve-element Bell-orbit mixture. For every \(0\leq\lambda<\lambda^*\), we prove \(d_3(\lambda)>d_2(\lambda)\). A single normalized Choi probe and an eight-outcome measurement reduce the comparison to a compact convex set of phase-sector distributions. An affine inequality on its saturated face excludes equality. The same certified gap is witnessed on any larger tensor power with a fixed \(64\)-dimensional reference and computational-basis spectators. Separate quantitative bounds give \(0.1679700724516<d_3(0)<0.1785393722161\). At and above threshold every tensor power is mixed-unitary. Lean verifies the exact distances, uniqueness statements, strict separation, and quantitative bounds.
+\end{abstract}
+
+\section{Setup and prior work}
+
+Let \(A\in M_4(\mathbb C)\) be the Hermitian tetrahedral matrix
+\[
+ A=\begin{pmatrix}
+ 0&1&1&1\\
+ 1&0&i&-i\\
+ 1&-i&0&i\\
+ 1&i&-i&0
+ \end{pmatrix},
+ \qquad A^\dagger=A,\qquad A^2=3I_4.
+\]
+Write \(H=A/\sqrt3\), \(G=I_4+H\), \(P=G/2\), and \(Q=I_4-P\). The projectors \(P,Q\) each have rank two and constant diagonal \(1/2\). In this vertex order and phase convention \(G\) is \(B(1/3)\) in Haagerup and Musat \cite[Ex.~3.2]{HM11}, crediting Christensen and Vesterstr{\o}m \cite{CV79}. Haagerup and Musat proved that \(T_{B(s)}\) is nonfactorizable for \(0<s<1\). Kayser, Luoma, and Strunz display the noiseless endpoint \(G\) and study the interpolation with complete dephasing \cite[Eq.~(4), Sec.~IV]{KLS15}.
+\[
+ \mathcal D_\lambda(X)=C_\lambda\odot X,\qquad
+ C_\lambda=(1-\lambda)G+\lambda I_4,\qquad
+ 0\leq\lambda\leq1,
+\]
+where \(\odot\) is entrywise multiplication. We use the local \(P\)-sector weight \(a=1-\lambda/2\), the maximal single-line \(P\)-overlap \(q=(2+\sqrt3)/4\), and the threshold \(\lambda^*=1-\sqrt3/2\). Thus \(2(a-q)=\lambda^*-\lambda\).
+
+For \(n\) uses let \(D=4^n\). Each competitor is a finite convex combination \(\Psi(X)=\sum_j p_j U_j X U_j^\dagger\), with arbitrary \(U_j\in U(D)\). In particular, the competitor can entangle the copies. We use the unhalved diamond norm
+\[
+ \|\Delta\|_\diamond =
+ \sup_{\substack{m\geq1,\ X\in M_{Dm}(\mathbb C)\\\|X\|_1\leq1}}
+ \|(\Delta\otimes\operatorname{id}_m)(X)\|_1,\qquad
+ d_n(\lambda)=\inf_{\Psi}\|\mathcal D_\lambda^{\otimes n}-\Psi\|_\diamond.
+\]
+The trace norm is the nuclear norm, dual to the operator norm with respect to \(\Re\operatorname{Tr}(Y^\dagger X)\). Define \(J(\Phi)\) as the output of \(\Phi\otimes\operatorname{id}_D\) on the normalized maximally entangled state \(\omega_D=|\Omega_D\rangle\langle\Omega_D|\), where \(|\Omega_D\rangle=D^{-1/2}\sum_i |i,i\rangle\).
+
+Tensor powers of general unital channels can exhibit Birkhoff revivals. For example, in the qutrit Werner--Holevo family \(\lambda W_3^++(1-\lambda)W_3^-\), one copy fails to be mixed-unitary for \(\lambda<1/3\), whereas two copies are mixed-unitary for \(\lambda\geq(\sqrt2-1)(1-1/\sqrt3)\) \cite[Sec.~V A]{MW09} \cite[Rem.~6.5(ii)]{HM15}. Haagerup and Musat show that a product of Schur channels is mixed-unitary exactly when each factor is, and give a tensor-product distance bound with factor \(1/2\) \cite[Thms.~2.2, 2.4]{HM15}. Yu, Duan, and Xu give a factor-of-two comparison between the unrestricted and diagonal mixed-unitary distances and prove tensor monotonicity for the diagonal distance \cite[Thms.~3--5]{YDX17}. The subsequent equality of the two Schur-channel distances \cite{TT26} gives unrestricted tensor monotonicity by applying the equality to the product and its factor. The same public reduction transports a normalized Choi bound to a spectator-padded Choi probe by coherent basis copying, restriction to a diagonal spectator block, and a reference isometry. For the tetrahedral channel, we establish equality at the first two powers, uniqueness of the zero-noise two-use minimizer, and a strict increase at the third power. The padded construction identifies the eight effects and certifies the same margin on every padded probe.
+
+Kayser, Luoma, and Strunz reported mixed-unitarity for their sampled points with \(\lambda>0.2\) \cite[Sec.~IV, Fig.~3]{KLS15}. Other results concern a different bath-coupled path \cite{HS09}, tensoring with a completely depolarizing ancillary factor \cite{HLPPR18}, serial semigroups \cite{BD26}, and discrimination against an i.i.d.\ mixed-unitary null \cite{GHPS26}.
+
+\section{Exact distances and strict separation}
+
+\begin{theorem}[One- and two-use saturation]\label{thm:two}
+For every \(\lambda\in[0,1]\),
+\[
+ d_1(\lambda)=d_2(\lambda)=\max(0,\lambda^*-\lambda).
+\]
+For \(\lambda\in[0,\lambda^*]\), \(\mathcal D_{\lambda^*}\) is the unique one-use minimizing mixed-unitary channel. Every positive-weight unitary is, up to a scalar phase, one of the four vertex-phase diagonals, with grouped weight \(1/4\) per vertex.
+\end{theorem}
+
+\begin{corollary}[Zero-noise two-use uniqueness]\label{cor:nearest}
+At \(\lambda=0\), the uniform twelve-element Bell-orbit phase mixture is the unique two-use minimizing channel among finite mixtures of arbitrary unitaries. Every positive-weight unitary is one of the twelve orbit phases up to a scalar phase, with grouped weight \(1/12\) per orbit label. A decomposition may split weights among repeated labels.
+\end{corollary}
+
+In one use the lifted \(P\) projector has target Choi probability \(a\), while any unitary diagonal vector \(d\) has \(\tfrac14d^\dagger P d\leq q\). This gives the lower bound \(2(a-q)\). Averaging the four vertex phases gives \(C_{\lambda^*}\), and the diamond norm of the Schur multiplier with symbol \(H\) is at most one. This establishes the matching subthreshold upper bound. For two uses, the same lower bound follows from a one-use Choi probe with a computational-basis spectator, measuring \(P\) on the correlated subspace and projecting the spectator back onto its input. The Bell orbit is obtained by acting on the first factor of the row-major vectorization of \((I_4+A)R\) with the twelve tetrahedral phase-monomial rotations preserving \(A\), where \(R\) swaps basis labels \(2,3\) in zero-based indexing. The averaged Bell symbol has sector weights \((q,0,0,1-q)\) on \((PP,PQ,QP,QQ)\).
+
+Below threshold, put \(b=\lambda/2\). Mix the sixteen product threshold phases with total weight \(w=(1-b)b/[q(1-q)]\) and the twelve Bell phases with total weight \(1-w\), uniformly within each ensemble. The mixture's two cross-sector weights equal the target's \(b(1-b)\). The remaining symbol difference is \(4(a-q)(P\otimes P-Q\otimes Q)\). Each of \(4(P\otimes P)\) and \(4(Q\otimes Q)\) defines a channel, giving the diamond upper bound \(2(a-q)\). At and above threshold the one-use channel is mixed-unitary by interpolation with complete dephasing. Taking its tensor square gives \(d_2(\lambda)=0\).
+
+\begin{theorem}[Strict three-use separation]\label{thm:three}
+For each fixed \(\lambda\in[0,\lambda^*)\), there is a competitor-independent constant \(c(\lambda)>\lambda^*-\lambda\) such that
+\[
+ \|J(\mathcal D_\lambda^{\otimes3})-J(\Psi)\|_1\geq c(\lambda)
+\]
+for every finite mixture \(\Psi\) of arbitrary \(64\)-dimensional unitaries. In particular \(d_3(\lambda)\geq c(\lambda)>d_2(\lambda)\).
+\end{theorem}
+
+\begin{theorem}[Spectator witnesses and threshold tensoring]\label{thm:padded}
+Let \(k\geq0\). On \(3+k\) copies, prepare \(\rho_k=\omega_{64}\otimes |0^k\rangle\langle0^k|\) on the three active copies, the \(64\)-dimensional reference, and the \(k\) spectator copies. For \(0\leq\lambda<\lambda^*\) and every finite mixture \(\Psi\) of arbitrary joint unitaries,
+\[
+ \bigl\|[(\mathcal D_\lambda^{\otimes(3+k)}-\Psi)
+       \otimes\operatorname{id}_{64}](\rho_k)\bigr\|_1
+ \geq c(\lambda)>d_2(\lambda)
+\]
+with the same \(c(\lambda)\) as in Theorem~\ref{thm:three}. Consequently \(d_{3+k}(\lambda)\geq c(\lambda)\). For \(\lambda\in[\lambda^*,1]\), every \(\mathcal D_\lambda^{\otimes n}\) has an exact mixed-unitary decomposition indexed by \(8^n\) diagonal phase labels.
+\end{theorem}
+
+The compactness argument below gives a strict margin at each fixed noise value. The following explicit estimates use different projectors.
+
+\begin{theorem}[Quantitative three-use bounds]\label{thm:bounds}
+Define
+\[
+ q_3=\max_{|z_i|=1}\tfrac1{64}z^\dagger P^{\otimes3}z,\quad
+ h=\tfrac{1+\sqrt{5/3}}{16},\quad
+ \ell=\tfrac{1-h}{15},\quad m=\tfrac{\sqrt h+15\sqrt\ell}{4}.
+\]
+The maximum is attained and satisfies \(q_3\leq q(161/162)^2<q\) and \(q_3\leq q m^2\). At zero noise,
+\begin{gather*}
+ 0.1679700724516<2(1-qm^2)\leq d_3(0)\\
+ {}\leq \frac{22326979-10694120\sqrt3}{21307456}<0.1785393722161.
+\end{gather*}
+For all \(\lambda\in[0,1]\) and all finite mixed-unitary competitors \(\Psi\),
+\[
+ \|J(\mathcal D_\lambda^{\otimes3})-J(\Psi)\|_1
+ \geq \max\bigl(d_2(\lambda),\,2[a^3-q\beta^2]\bigr),
+ \qquad \beta\in\{161/162,m\}.
+\]
+The cubic branch exceeds \(d_2(\lambda)\) for \(0\leq\lambda<q(1-\beta^2)\). Its crossing against the positive linear branch solves
+\(\lambda(1-\lambda/2)(1-\lambda/4)=q(1-\beta^2)\).
+\end{theorem}
+
+The lower bounds use the lifted single-site and triple-projector tests. The zero-noise upper bounds come from explicit locally twirled phase-mixture competitors. The rational-phase seed gives the displayed bound, while a fourth-root seed gives \(67/64-\sqrt3/2<0.1808495962156\). The weaker triple-projector bound from \(161/162\) gives \(d_3(0)>0.1569408439454\).
+
+\section{The measured phase-sector reduction}
+
+\subsection{A single measurement of the full output}
+
+Let \(\mathcal I=\{0,1,2,3\}^3\) and \(V:\mathbb C^{64}\to\mathbb C^{64}\otimes\mathbb C^{64}\) be \(V|i\rangle=|i,i\rangle\). For \(u=(u_1,u_2,u_3)\in\{0,1\}^3\), put \(P_u=P_{u_1}\otimes P_{u_2}\otimes P_{u_3}\), with \(P_0=P\) and \(P_1=Q\). The eight effects
+\[
+ E_u=V P_uV^\dagger+\tfrac18(I_{4096}-VV^\dagger)
+\]
+are positive and sum to the identity. The \(\ell^1\) distance between the measurement outcomes of two states is at most their trace-norm distance.
+
+The target Choi state is supported on \(\operatorname{ran}(V)\), has rank eight at \(\lambda=0\), and gives the product law
+\[
+ t_u(a)=a^{\#\{r:u_r=0\}}(1-a)^{\#\{r:u_r=1\}}.
+\]
+For an arbitrary unitary \(U\), let \(d_i=U_{ii}\). For its Choi output ket \(|\psi_U\rangle\), the compressed vector is \(V^\dagger|\psi_U\rangle=d/8\) and the compressed state is \(dd^\dagger/64\). Hence the outcome probabilities are
+\[
+ \operatorname{Tr}(E_u J(\operatorname{Ad}_U))
+ =\tfrac1{64}d^\dagger P_u d+\tfrac18\bigl(1-\tfrac1{64}\|d\|_2^2\bigr).
+\]
+
+\subsection{Simultaneous recovery by flat phases}
+
+Since \(P_u\) has constant diagonal \(1/8\), each probability equals \(\operatorname{Tr}(P_u C(d))/64\) for \(C(d)=dd^\dagger+\operatorname{diag}(1-|d_i|^2)\). Write each \(d_i\) as the midpoint of two unit phases and choose independently and uniformly from each pair \cite{TT26}. The resulting flat-phase vector \(z\) has second moment \(\mathbb E[zz^\dagger]=C(d)\): independence yields the off-diagonal entries, and unit modulus gives the diagonal one. Thus one finite random-phase ensemble reproduces all eight probabilities simultaneously. Every mixed-unitary competitor has outcome vector in
+\[
+ K_3=\operatorname{conv}\bigl\{
+       (\tfrac1{64}z^\dagger P_u z)_{u\in\{0,1\}^3} : z\in(S^1)^{64}
+       \bigr\}.
+\]
+
+\subsection{Saturation and strictness}
+
+Let \(\delta=a-q>0\). For \(v\in K_3\), write \(x=t(a)-v\), so \(\sum_u x_u=0\). The \(P\)-marginal of any copy averages sixteen single-line scores, each at most \(q\). Consequently \(\sum_{u:u_r=0}x_u\geq\delta\) for every \(r\), whereas the total positive mass is \(\|x\|_1/2\). If \(\|x\|_1=2\delta\), then in every copy all positive mass must be in sector \(P\) and all negative mass in sector \(Q\). It follows that \(x=\delta(e_{000}-e_{111})\) and that all three marginals saturate. Each positive-weight phase cube realizing \(v\) must therefore saturate all \(48\) axis-aligned lines.
+
+With \(z_{000}=1\), such a saturated cube has fourth-root entries. Its origin-normalized \(4\times4\) faces belong to a list of \(28\) valid faces. An exhaustive Lean kernel check over compatible cube completions gives
+\[
+ 3T-2(H_{12}+H_{13}+H_{23})+216\geq0,
+ \quad H_{ij}=z^\dagger A_i A_j z,\quad T=z^\dagger A_1 A_2 A_3 z,
+\]
+where \(A_i\) acts by \(A\) on copy \(i\). Saturation gives \(z^\dagger A_i z=96\) for each \(i\). Write \(p_{ij}(v)=\sum_{u:u_i=u_j=0}v_u\), \(p_{123}(v)=v_{000}\), and \(S=H_{12}+H_{13}+H_{23}\). The affine functional
+\[
+ L(v)=p_{123}(v)-q\sum_{i<j}p_{ij}(v)+2q^3
+       +\tfrac{5\sqrt3}{36}\sum_{i<j}\bigl(p_{ij}(v)-q^2\bigr)
+\]
+is nonnegative on the convex hull of saturated cubes. Indeed, expansion of \(P=(I_4+A/\sqrt3)/2\) gives
+\[
+ \sum_{i<j}p_{ij}=\frac{192+192\sqrt3+S/3}{256},\qquad
+ p_{123}=\frac{64+96\sqrt3+S/3+T\sqrt3/9}{512}
+\]
+on each such cube, so \(4608\sqrt3\,L(v)=3T-2S+216\geq0\). The saturation candidate \(v=t(a)-\delta(e_{000}-e_{111})\) instead gives
+\[
+ L(v)=\delta\bigl(\delta^2+\tfrac{5\sqrt3}{12}\delta-\tfrac3{16}\bigr)<0,
+ \qquad 0<\delta\leq1-q<\tfrac18.
+\]
+This excludes equality. The phase torus is compact, its sector map is continuous, and the convex hull of its image is compact by Carath\'eodory's theorem. Thus \(c(\lambda)=\min_{v\in K_3}\|t(a)-v\|_1\) exists and exceeds \(2\delta=d_2(\lambda)\). Measurement contraction gives Theorem~\ref{thm:three}.
+
+\subsection{The same eight outcomes with spectators}
+
+For \(s=0^k\), let \(J_s\) embed the active/reference space into spectator fiber \(s\), and let \(\Pi_s=J_sJ_s^\dagger\). The effects for input \(\rho_k=J_s\omega_{64}J_s^\dagger\) are
+\[
+ E_u^{(k)}=J_sE_uJ_s^\dagger+\tfrac18(I-\Pi_s).
+\]
+The target preserves this fiber. For a joint unitary, the probabilities have the same formula with \(d_i=U_{(i,s),(i,s)}\): the two uniform-complement terms together account for all leakage from the active correlated subspace. This gives the same \(c(\lambda)\) for every \(k\). The input has trace norm one, so it also gives the operational distance lower bound. At or above threshold, independent draws from the eight-label one-use decomposition give the tensor-power decomposition on every input and reference.
+
+\section{Open questions and scope}
+
+The exact flat-phase maximum \(q_3\) and exact three-use distances below threshold remain open. The compactness proof provides a positive gap at each fixed subthreshold \(\lambda\). The existence and value of \(\lim_{\lambda\uparrow\lambda^*} d_3(\lambda)/d_2(\lambda)\) are undetermined here. Two-use minimizing-channel uniqueness at positive subthreshold noise remains open. A general sector-distance equality for higher tensor powers and quantitative distances to factorizable competitors are outside the scope of this paper.
+
+\subsection*{Author and AI contributions}
+Erno Pirinen directed the research and verification standards and is responsible for the manuscript. Mesh Neon drafted the manuscript and its revisions. OpenAI Codex (Astra) led the Lean formalization. Claude Opus 5.5 independently reviewed the proof specifications and rebuilt the proof modules. Claude Fable 5.2 contributed exploratory derivations of the sector reduction.
+
+\input{references}
+\clearpage
+\appendix
+\input{claim-map}
+\end{document}

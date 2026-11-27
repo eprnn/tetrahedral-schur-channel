@@ -1,0 +1,84 @@
+name = "fixedmarginal"
+version = "0.1.0"
+defaultTargets = ["FixedMarginal", "TetrahedralExtensions", "TwoUseEquality", "TetrahedralAudit"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "FixedMarginal"
+roots = [
+  "FixedMarginal.ChannelDistance",
+  "FixedMarginal.ChoiWitness",
+  "FixedMarginal.CollectiveDistance",
+  "FixedMarginal.CollectiveLower",
+  "FixedMarginal.CollectiveOrbit",
+  "FixedMarginal.CollectiveUpper",
+  "FixedMarginal.CollectiveWeights",
+  "FixedMarginal.CompleteSchur",
+  "FixedMarginal.CorrelationContraction",
+  "FixedMarginal.DiamondTheorem",
+  "FixedMarginal.DiamondUniqueness",
+  "FixedMarginal.FrameBound",
+  "FixedMarginal.FrameMoments",
+  "FixedMarginal.HelstromEquality",
+  "FixedMarginal.LocalTetraTwirl",
+  "FixedMarginal.Moments",
+  "FixedMarginal.Polydisc",
+  "FixedMarginal.PolydiscEquality",
+  "FixedMarginal.PublishedWitness",
+  "FixedMarginal.SaturatedChannelBridge",
+  "FixedMarginal.SaturatedCube",
+  "FixedMarginal.SaturatedEquality",
+  "FixedMarginal.SaturatedMoment",
+  "FixedMarginal.SaturatedSeparation",
+  "FixedMarginal.SaturatedSlice",
+  "FixedMarginal.SchurChannels",
+  "FixedMarginal.Tetrahedron",
+  "FixedMarginal.ThirdUseBound",
+  "FixedMarginal.ThirdUseBracket",
+  "FixedMarginal.ThirdUseChannel",
+  "FixedMarginal.ThirdUsePhase",
+  "FixedMarginal.ThirdUseRationalPhase",
+  "FixedMarginal.ThirdUseRationalUpper",
+  "FixedMarginal.ThirdUseSharpMoment",
+  "FixedMarginal.ThirdUseUpper",
+  "FixedMarginal.ThirdUseVariance",
+  "FixedMarginal.Threshold",
+  "FixedMarginal.TraceDual",
+  "FixedMarginal.TraceWitness",
+  "FixedMarginal.UniquePhases",
+  "FixedMarginal.UniqueWeights",
+]
+
+[[lean_lib]]
+name = "TetrahedralExtensions"
+roots = [
+  "AllNoiseBounds",
+  "ChannelCompact",
+  "ChannelEffects",
+  "ChannelFinalBridge",
+  "ChannelPadding",
+  "CollectiveGram",
+  "IntegrationCheck",
+  "NamedComparison",
+  "PaddedDiamond",
+  "PhaseMixtureRecovery",
+  "ThresholdTensor",
+]
+
+[[lean_lib]]
+name = "TwoUseEquality"
+srcDir = "two-use-equality"
+roots = [
+  "CollectiveClassification",
+  "CollectiveNearest",
+  "CollectiveOrbitRigidity",
+  "CollectiveTwoUseEquality",
+]
+
+[[lean_lib]]
+name = "TetrahedralAudit"
