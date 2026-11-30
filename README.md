@@ -1,5 +1,7 @@
 # The tetrahedral Schur channel under parallel use
 
+**30 November 2026 edition (v2.0.0).** [Read the revised PDF](editions/v2.0.0/paper.pdf) or [reproduce it from source](editions/v2.0.0/README.md). The earlier edition and its checks are described below.
+
 **Erno Pirinen** is the responsible human author. Read the [preprint on alphaXiv](https://www.alphaxiv.org/abs/2611.tetrahedral-schur-channel). It contains the [paper](paper.pdf), its [LaTeX source](paper.tex), a [pinned Lean proof project](lean/README.md), and two independent implementations of the finite enumeration used in the proof. No external human specialist has reviewed this manuscript.
 
 Consider a channel that partially erases phase information in a four-level system. How closely can a random choice of reversible operations reproduce it? Even allowing an arbitrary joint unitary on all the inputs, the best achievable error stays the same from one use to two, then increases strictly at three. This holds below the dephasing threshold of this particular channel. At and above threshold a random choice of diagonal unitaries reproduces the channel exactly at every number of uses.
