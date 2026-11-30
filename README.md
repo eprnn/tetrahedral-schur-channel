@@ -5,7 +5,7 @@
 
 [Current PDF](paper.pdf) · [Editable source](editions/v2.0.1/paper.tex) · [Reproduction guide](editions/v2.0.1/README.md)
 
-[GitHub release](https://github.com/eprnn/tetrahedral-schur-channel/releases/tag/v2.0.1) · [alphaXiv](https://www.alphaxiv.org/abs/2611.tetrahedral-schur-channelv3) · [Earlier edition](https://github.com/eprnn/tetrahedral-schur-channel/releases/tag/v2.0.0)
+[GitHub release](https://github.com/eprnn/tetrahedral-schur-channel/releases/tag/v2.0.1) · [alphaXiv](https://www.alphaxiv.org/abs/2611.tetrahedral-schur-channelv3) · [Earlier edition](https://github.com/eprnn/tetrahedral-schur-channel/releases/tag/v2.0.0) · [Zenodo](https://doi.org/10.5281/zenodo.24695977)
 <!-- manuscript-edition:end -->
 
 **Erno Pirinen** is the responsible human author. Read the [preprint on alphaXiv](https://www.alphaxiv.org/abs/2611.tetrahedral-schur-channelv3). It contains the [paper](paper.pdf), its [LaTeX source](paper.tex), a [pinned Lean proof project](lean/README.md), and two independent implementations of the finite enumeration used in the proof. No external human specialist has reviewed this manuscript.
