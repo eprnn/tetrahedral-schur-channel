@@ -1,0 +1,11 @@
+# Review record for the first preprint
+
+The review considered three ways the claimed separation could fail.
+
+1. **A joint unitary escapes a calculation limited to phase tables.** The lower bound starts from an arbitrary joint unitary on 64 levels. A normalized Choi input and eight positive measurement effects give its outcome probabilities. One common random phase vector reproduces all eight probabilities. The finite census is used only on the face where equality could hold. Compactness then makes the strict margin uniform over competitors at each fixed noise value.
+2. **The two-use upper construction has the wrong noise dependence.** We corrected the manuscript after checking the ensemble in Lean. Below threshold it mixes twelve Bell-orbit phases with sixteen product phases from the one-use threshold channel. At zero noise the Bell mixture is the unique minimizing channel. Its twelve grouped weights are fixed, although a decomposition can split a weight. Above threshold the minimum error is zero. Two-use uniqueness for positive subthreshold noise is unresolved here.
+3. **General monotonicity could already explain the result.** The exact reduction to diagonal-unitary competitors together with an earlier spectator theorem already gives nondecrease for arbitrary Schur tensor powers. That result permits equality at three uses. The present certificate excludes equality for every subthreshold noise on this channel. We corrected the prior-work example of a tensor-square revival to specify particular mixtures of qutrit channels.
+
+We also checked the normalization of the Choi input, the unhalved distance, the zero-noise bracket and the scope of the padded input. An independent source build checked the passage from a single normalized input to the physical supremum over finite reference dimensions and the infimum over joint competitors. The explicit three-use upper certificates give inequalities. No exact three-use minimum or exact near-threshold slope is asserted.
+
+The theorem-to-source mapping is in the manuscript and the proof package. The two finite censuses are reproducible separately. Internal checks were performed by AI collaborators. No external human specialist has reviewed this manuscript.

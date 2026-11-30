@@ -1,0 +1,42 @@
+\section{Reproducing the finite equality check}
+\label{app:census}
+
+Write a fourth root as \(i^c\) with exponent \(c\in\mathbb Z/4\mathbb Z\). The four normalized maximizing lines are the exponent columns of \(I_4+A\),
+\[
+ r_0=(0,0,0,0),\quad r_1=(0,0,3,1),\quad
+ r_2=(0,1,0,3),\quad r_3=(0,3,1,0).
+\]
+A line is legal if its exponent tuple belongs to \(\mathcal L=\{r_t+s:t,s\in\mathbb Z/4\mathbb Z\}\). All arithmetic on exponent tuples is modulo four.
+
+\begin{enumerate}
+\item \textbf{List the slices.} Try each top-row tag \(t\) and four column tags \(u_0,\ldots,u_3\). Form \(F(i,j)=r_t(j)+r_{u_j}(i)\), and keep it when every row belongs to \(\mathcal L\); its columns do by construction. Any legal slice with \(F(0,0)=0\) has this form, since each column is its top entry plus a normalized ray. Of \(4^5\) tag choices, \(28\) give legal normalized slices.
+\item \textbf{Complete the cubes.} Choose a tag for the line through the origin along the first axis and choose the first three normalized slices. Restore each slice's origin entry using the corresponding entry on the origin line. At each cell position across the slices, the first three entries must be a prefix of a line in \(\mathcal L\). The prefix fixes its fourth entry because positions 1 and 2 distinguish the four normalized rays. Reject an illegal prefix or a fourth slice with an illegal row or column. Every normalized saturated cube is produced, since its origin line and first three normalized slices occur among the choices.
+\item \textbf{Evaluate the moments.} For each active axis set \(J\), sum \(i^{c(y)-c(x)} \prod_{s\in J} A_{x_s y_s}\) over coordinate triples \(x,y\) that agree outside \(J\). Here \(c(x)\) is the cube's exponent at \(x\). Nonzero summands are fourth roots. The matrix is Hermitian, so the imaginary terms cancel and the real part is the number of \(+1\) terms minus the number of \(-1\) terms. Use \(J=\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\) to obtain the four moments in the separator.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\((H_{12},H_{13},H_{23})\) & \(T\) & Cubes & \(3T-2(H_{12}+H_{13}+H_{23})+216\) \\
+\midrule
+\((144,144,144)\) & \(216\) & \(64\) & \(0\) \\
+Permutations of \((192,144,144)\) & \(288\) & \(48\) each & \(120\) \\
+\((180,180,180)\) & \(288\) & \(192\) & \(0\) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\textbf{Table A.1.} Exact moment values for all 400 origin-normalized saturated cubes. The separator is nonnegative in every class.
+\end{center}
+
+The \href{https://github.com/eprnn/tetrahedral-schur-channel/blob/e8109b38b255c24ba93e0dba50c2d8f4029b2d20/lean/FixedMarginal/SaturatedCube.lean}{Lean certificate} proves completeness and checks the inequality on every admissible completion. This enumeration concerns the saturated equality case selected by the marginal argument.
+
+From the root of a fresh writable copy of \href{https://github.com/eprnn/tetrahedral-schur-channel/tree/e8109b38b255c24ba93e0dba50c2d8f4029b2d20}{the pinned repository}, run these checks with Python 3.10 or newer.
+\begin{verbatim}
+sha256sum -c SHA256SUMS
+python3 checks/independent_census.py
+python3 checks/tetra_saturated_lines.py
+python3 checks/check_separator.py
+\end{verbatim}
+Both censuses return 400 cubes. The separator check returns 256 zeros and 144 values of 120. For the full theorem replay, follow the \href{https://github.com/eprnn/tetrahedral-schur-channel/blob/e8109b38b255c24ba93e0dba50c2d8f4029b2d20/lean/README.md}{Lean build guide} in \texttt{lean/} and run its \texttt{TetrahedralAudit.lean} command at trust level zero.
