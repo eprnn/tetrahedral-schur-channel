@@ -6,7 +6,7 @@ This preprint updates the layout, AI contributions and verification statement. I
 
 **Exact Two-Use Saturation and Strict Three-Use Separation for the Tetrahedral Schur Channel** · v2.0.2
 
-[PDF](editions/v2.0.2/paper.pdf) · [Source](editions/v2.0.2/paper-source.zip) · [Changes](editions/v2.0.2/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/tetrahedral-schur-channel/releases/tag/v2.0.2) · [Paper page](https://ernopirinen.com/research/tetrahedral-schur-channel/)
+[PDF](editions/v2.0.2/paper.pdf) · [Source](editions/v2.0.2/paper-source.zip) · [Changes](editions/v2.0.2/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/tetrahedral-schur-channel/releases/tag/v2.0.2) · [Paper page](https://ernopirinen.com/research/tetrahedral-schur-channel/) · [Zenodo](https://doi.org/10.5281/zenodo.25127701)
 
 ## Research and earlier materials
 
