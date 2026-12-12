@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "To cite the manuscript, use the preferred citation."
+title: "Exact Two-Use Saturation and Strict Three-Use Separation for the Tetrahedral Schur Channel"
+type: software
+authors:
+  - family-names: Pirinen
+    given-names: Erno
+    orcid: "https://orcid.org/0009-0006-7538-4661"
+version: "2.0.2"
+preferred-citation:
+  type: generic
+  title: "Exact Two-Use Saturation and Strict Three-Use Separation for the Tetrahedral Schur Channel"
+  authors:
+    - family-names: Pirinen
+      given-names: Erno
+      orcid: "https://orcid.org/0009-0006-7538-4661"
+  version: "2.0.2"

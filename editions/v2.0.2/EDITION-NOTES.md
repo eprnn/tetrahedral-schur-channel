@@ -1,0 +1,3 @@
+# Exact Two-Use Saturation and Strict Three-Use Separation for the Tetrahedral Schur Channel
+
+Edition v2.0.2 (11 December 2026). The manuscript has been reformatted to the current reading layout, and its AI Use Disclosure and verification-status statement have been organized to identify the responsible human author, model contributions, and scope of review. The scientific text, original figures, references and stated limits are unchanged. Previous edition: v2.0.1; [earlier public release](https://github.com/eprnn/tetrahedral-schur-channel/releases/tag/v2.0.1). No new numerical or formal verification of the scientific claims is asserted by this edition.
